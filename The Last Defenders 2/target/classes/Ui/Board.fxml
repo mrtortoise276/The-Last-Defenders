@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="Ui.BoardController"
+            prefWidth="1100" prefHeight="900">
+
+    <!-- Monopoly board in the center -->
+    <center>
+        <GridPane fx:id="boardGrid"
+                  gridLinesVisible="true"
+                  prefWidth="850" prefHeight="850"
+                  style="-fx-border-color: black; -fx-border-width: 3;">
+
+            <!-- 12x12 constraints -->
+            <columnConstraints>
+                <ColumnConstraints percentWidth="8.333"/>
+                <ColumnConstraints percentWidth="8.333"/>
+                <ColumnConstraints percentWidth="8.333"/>
+                <ColumnConstraints percentWidth="8.333"/>
+                <ColumnConstraints percentWidth="8.333"/>
+                <ColumnConstraints percentWidth="8.333"/>
+                <ColumnConstraints percentWidth="8.333"/>
+                <ColumnConstraints percentWidth="8.333"/>
+                <ColumnConstraints percentWidth="8.333"/>
+                <ColumnConstraints percentWidth="8.333"/>
+                <ColumnConstraints percentWidth="8.333"/>
+                <ColumnConstraints percentWidth="8.333"/>
+            </columnConstraints>
+
+            <rowConstraints>
+                <RowConstraints percentHeight="8.333"/>
+                <RowConstraints percentHeight="8.333"/>
+                <RowConstraints percentHeight="8.333"/>
+                <RowConstraints percentHeight="8.333"/>
+                <RowConstraints percentHeight="8.333"/>
+                <RowConstraints percentHeight="8.333"/>
+                <RowConstraints percentHeight="8.333"/>
+                <RowConstraints percentHeight="8.333"/>
+                <RowConstraints percentHeight="8.333"/>
+                <RowConstraints percentHeight="8.333"/>
+                <RowConstraints percentHeight="8.333"/>
+                <RowConstraints percentHeight="8.333"/>
+            </rowConstraints>
+
+            <!-- Two special middle tiles -->
+            <children>
+                <Button text="Special Event A"
+                        GridPane.rowIndex="5" GridPane.columnIndex="5"
+                        style="-fx-background-color: gold; -fx-border-color: black;"/>
+                <Button text="Special Event B"
+                        GridPane.rowIndex="6" GridPane.columnIndex="6"
+                        style="-fx-background-color: gold; -fx-border-color: black;"/>
+            </children>
+        </GridPane>
+    </center>
+
+    <!-- Player + controls on right -->
+    <right>
+        <VBox spacing="10" prefWidth="240"
+              style="-fx-background-color: #111; -fx-border-color: black; -fx-border-width: 2;">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+
+            <Label text="Players" style="-fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold;"/>
+
+            <TitledPane text="P1" expanded="true">
+                <content>
+                    <VBox spacing="6">
+                        <padding>
+                            <Insets top="8" right="8" bottom="8" left="8"/>
+                        </padding>
+                        <Label fx:id="p1Name" style="-fx-text-fill: Red;"/>
+                        <Label fx:id="p1Stats" style="-fx-text-fill: red;"/>
+                        <Label fx:id="p1Pos"   style="-fx-text-fill: red;"/>
+                    </VBox>
+                </content>
+            </TitledPane>
+
+            <TitledPane text="P2" expanded="true">
+                <content>
+                    <VBox spacing="6">
+                        <padding>
+                            <Insets top="8" right="8" bottom="8" left="8"/>
+                        </padding>
+                        <Label fx:id="p2Name" style="-fx-text-fill: Green;"/>
+                        <Label fx:id="p2Stats" style="-fx-text-fill: green;"/>
+                        <Label fx:id="p2Pos"   style="-fx-text-fill: green;"/>
+                    </VBox>
+                </content>
+            </TitledPane>
+
+            <TitledPane text="P3" expanded="true">
+                <content>
+                    <VBox spacing="6">
+                        <padding>
+                            <Insets top="8" right="8" bottom="8" left="8"/>
+                        </padding>
+                        <Label fx:id="p3Name" style="-fx-text-fill: blue;"/>
+                        <Label fx:id="p3Stats" style="-fx-text-fill: blue;"/>
+                        <Label fx:id="p3Pos"   style="-fx-text-fill: blue;"/>
+                    </VBox>
+                </content>
+            </TitledPane>
+
+            <TitledPane text="P4" expanded="true">
+                <content>
+                    <VBox spacing="6">
+                        <padding>
+                            <Insets top="8" right="8" bottom="8" left="8"/>
+                        </padding>
+                        <Label fx:id="p4Name" style="-fx-text-fill: orange;"/>
+                        <Label fx:id="p4Stats" style="-fx-text-fill:orange;"/>
+                        <Label fx:id="p4Pos"   style="-fx-text-fill: orange;"/>
+                    </VBox>
+                </content>
+            </TitledPane>
+
+            <Separator/>
+
+            <Label fx:id="turnLabel" style="-fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;"/>
+            <Label fx:id="lastRollLabel" style="-fx-text-fill: white;"/>
+
+            <HBox spacing="8">
+                <Button fx:id="btnRollDice" text="🎲 Roll"
+                        style="-fx-background-color: darkgreen; -fx-text-fill: white;"/>
+                <Button fx:id="btnEndTurn" text="End Turn"
+                        style="-fx-background-color: #444; -fx-text-fill: white;"/>
+            </HBox>
+        </VBox>
+    </right>
+
+    <!-- Bottom controls -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="20">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <Button fx:id="btnBackToLobby" text="Back to Lobby"
+                    style="-fx-background-color: gray; -fx-text-fill: white;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
