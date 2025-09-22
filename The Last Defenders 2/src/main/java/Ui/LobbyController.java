@@ -77,6 +77,7 @@ public class LobbyController {
 
         // --- AI submenu ---
         btnSelectPlayer.setOnAction(event -> switchMenu(aiSubMenu,playerSelectMenu));
+        btnBackFromPlayerSelect.setOnAction(e -> switchMenu(playerSelectMenu,aiSubMenu));
         btnPrevious2.setOnAction(e -> switchMenu(aiSubMenu, startSubMenu));
 
         // --- Co-op submenu ---
